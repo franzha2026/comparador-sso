@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comparador SSO Perú · Ley 29783 · DS 005-2012-TR · DS 024-2016-EM</title>
+  <meta name="description" content="Matriz de requisitos legales de SST: compara la Ley 29783, el DS 005-2012-TR y el DS 024-2016-EM por elemento del sistema de gestión y úsala como lista de verificación para implementación y auditorías." />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <nav class="topnav">
+    <div class="wrap topnav__inner">
+      <a href="#" class="brand">⛑️ Comparador <b>SSO</b></a>
+      <div class="topnav__links">
+        <a href="#matriz">Matriz</a>
+        <a href="#recursos">Recursos</a>
+        <a href="#fuentes">Fuentes</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero__inner">
+      <span class="hero__tag">Matriz de requisitos legales · SST Perú</span>
+      <h1>Comparador <span class="grad">SSO</span></h1>
+      <p class="hero__lead">
+        Qué exige la <strong>Ley 29783</strong>, su reglamento <strong>DS 005-2012-TR</strong> y el
+        <strong>DS 024-2016-EM</strong> (minería) en cada elemento del sistema de gestión. Úsalo como guía de
+        implementación y lista de verificación para auditorías.
+      </p>
+      <div class="hero__norms">
+        <span class="norm-pill norm-pill--ley">Ley 29783</span>
+        <span class="norm-pill norm-pill--ds005">DS 005-2012-TR</span>
+        <span class="norm-pill norm-pill--ds024">DS 024-2016-EM</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="matriz">
+    <section class="topics" aria-label="Elementos del SGSST">
+      <h2 class="section-title">Elementos del Sistema de Gestión de SST</h2>
+      <div id="topics" class="topics__list"></div>
+    </section>
+
+    <section id="topic" class="topic">
+      <div class="topic__head">
+        <div>
+          <h2 id="topicTitle"></h2>
+          <p id="topicSummary" class="muted"></p>
+        </div>
+        <div class="tabs" role="tablist">
+          <button class="tab is-active" role="tab" data-view="matriz" aria-selected="true">📊 Matriz comparativa</button>
+          <button class="tab" role="tab" data-view="checklist" aria-selected="false">✅ Lista de verificación</button>
+        </div>
+      </div>
+
+      <!-- Resumen visual -->
+      <div id="overview" class="overview"></div>
+
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Buscar requisito, artículo o palabra (p. ej. inducción, 72, IPERC)…" aria-label="Buscar" />
+        <select id="groupFilter" aria-label="Filtrar por grupo"></select>
+        <button id="btnExpand" class="btn">⤢ Expandir todo</button>
+      </div>
+      <div id="legend" class="legend"></div>
+
+      <!-- Vista matriz -->
+      <div id="view-matriz" class="view">
+        <div class="mx-wrap"><table class="mx" id="mxTable"></table></div>
+        <p class="hint small muted">👆 Toca una fila para ver el detalle de lo que exige cada norma. Toca un artículo para leer el texto oficial.</p>
+      </div>
+
+      <!-- Vista checklist -->
+      <div id="view-checklist" class="view" hidden>
+        <div class="progress-card">
+          <div class="ring" id="ring"><span id="ringValue">0%</span></div>
+          <div class="progress-card__body">
+            <h3>Cumplimiento del elemento</h3>
+            <p class="muted small">Cumple = 100 %, Parcial = 50 %. Los requisitos marcados como «No aplica» no cuentan.</p>
+            <div id="counters" class="counters"></div>
+            <div id="groupBars" class="group-bars"></div>
+          </div>
+          <div class="progress-card__actions">
+            <button id="btnCsv" class="btn btn--primary">⬇️ Exportar a Excel</button>
+            <button id="btnPrint" class="btn">🖨️ Imprimir / PDF</button>
+            <button id="btnReset" class="btn btn--ghost">↺ Reiniciar</button>
+          </div>
+        </div>
+        <p class="note small">
+          En una operación minera se cumple el requisito <strong>más exigente</strong> cuando las normas difieren.
+          Tu avance se guarda solo en este navegador.
+        </p>
+        <div class="mx-wrap"><table class="mx mx--check" id="chkTable"></table></div>
+      </div>
+    </section>
+
+    <!-- RECURSOS -->
+    <section id="recursos" class="resources">
+      <h2 class="block-title">📚 Recursos</h2>
+      <p class="muted">Normas oficiales, formatos, anexos del DS 024 y un glosario rápido.</p>
+
+      <h3 class="sub-title">Normas y guías oficiales</h3>
+      <div id="resLinks" class="res-grid"></div>
+
+      <h3 class="sub-title">Anexos de capacitación del DS 024</h3>
+      <div id="resAnexos" class="res-grid res-grid--3"></div>
+
+      <h3 class="sub-title">Glosario</h3>
+      <div id="resGlosario" class="glossary"></div>
+    </section>
+  </main>
+
+  <footer class="footer" id="fuentes">
+    <div class="wrap">
+      <div class="disclaimer">
+        <strong>Aviso:</strong> herramienta referencial. No reemplaza el texto oficial de las normas ni la asesoría
+        legal. Verifique siempre la versión vigente y sus modificatorias.
+      </div>
+      <h3>Fuentes oficiales</h3>
+      <ul class="sources">
+        <li><a href="https://www.sat.gob.pe/Transparenciav3/Portals/0/Docs/NormasOtrasEntidades/LEY_29783_v4.pdf" target="_blank" rel="noopener">Ley N° 29783 (SPIJ, con modificatorias hasta Ley 31246)</a></li>
+        <li><a href="https://www.sat.gob.pe/transparenciav2/Normas/descargar/DecretoSupremo005-2012-TR_ReglamentoLey29783_LeySeguridadSaludTrabajo_v3.pdf" target="_blank" rel="noopener">D.S. N° 005-2012-TR (SPIJ, actualizado al 20/12/2019)</a></li>
+        <li><a href="https://www.gob.pe/institucion/minem/informes-publicaciones/5631689-reglamento-de-seguridad-y-salud-ocupacional-en-mineria-ed-2026" target="_blank" rel="noopener">D.S. N° 024-2016-EM (MINEM, edición abril 2026, con modificatorias)</a></li>
+      </ul>
+      <p class="muted small">Hecho por franzha2026 · <a href="https://github.com/franzha2026" target="_blank" rel="noopener">GitHub</a></p>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <dialog id="artModal" class="modal">
+    <form method="dialog" class="modal__close"><button aria-label="Cerrar">✕</button></form>
+    <span id="artNorm" class="norm-pill"></span>
+    <h3 id="artTitle"></h3>
+    <div id="artText" class="modal__text"></div>
+  </dialog>
+
+  <script src="data/articulos.js"></script>
+  <script src="data/capacitacion.js"></script>
+  <script src="data/comite.js"></script>
+  <script src="data/politica.js"></script>
+  <script src="data/iperc.js"></script>
+  <script src="data/inspecciones.js"></script>
+  <script src="data/epp.js"></script>
+  <script src="data/examenes.js"></script>
+  <script src="data/accidentes.js"></script>
+  <script src="data/emergencias.js"></script>
+  <script src="data/registros.js"></script>
+  <script src="data/recursos.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
